@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productive Feed Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="logo">
+        <div class="brand-text">
+          <h1>Productive Feed Guard</h1>
+          <p>Local YouTube feed filter &amp; focus mode</p>
+        </div>
+      </div>
+      <label class="switch switch-master" title="Guard ON / OFF">
+        <input type="checkbox" id="enabled" aria-label="Guard on or off">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-num" id="hiddenCount">–</span>
+        <span class="stat-label" id="statLabel">Open a YouTube tab</span>
+      </div>
+      <div class="stat-right">
+        <span class="pill" id="statusPill">ON</span>
+        <span class="scan-info" id="scanInfo">JS · Synchronous</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Presets</h2>
+        <span id="saveMsg" class="save-msg" aria-live="polite"></span>
+      </div>
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="btn chip-btn" data-preset="study" title="Only show study/lecture/exam topics (includes Hinglish keywords)">Study</button>
+        <button type="button" class="btn chip-btn" data-preset="dev" title="Hide distractions and pre-fill dev/Linux focus keywords">Dev</button>
+        <button type="button" class="btn chip-btn" data-preset="minimal" title="Hide Shorts, stories, movies/songs and random videos">Minimal</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filters &amp; Modes</h2>
+      <label class="row">
+        <span class="row-text"><strong>Shorts</strong><small>Shorts shelves, nav, chips &amp; /shorts redirect</small></span>
+        <span class="switch"><input type="checkbox" id="hideShorts"><span class="slider"></span></span>
+      </label>
+      <label class="row">
+        <span class="row-text"><strong>Manhwa / story recaps</strong><small>Webtoons, novels, kahaniyaan, AI stories</small></span>
+        <span class="switch"><input type="checkbox" id="stories"><span class="slider"></span></span>
+      </label>
+      <label class="row">
+        <span class="row-text"><strong>Movies / songs / bhajan</strong><small>Full movies, dubbed films, songs, trailers</small></span>
+        <span class="switch"><input type="checkbox" id="moviesSongs"><span class="slider"></span></span>
+      </label>
+      <label class="row">
+        <span class="row-text"><strong>Random / gaming / memes</strong><small>Gameplay, memes, edits, comedy, vlogs</small></span>
+        <span class="switch"><input type="checkbox" id="random"><span class="slider"></span></span>
+      </label>
+      <label class="row">
+        <span class="row-text"><strong>Focus mode (only show)</strong><small>Hide everything unless it matches focus keywords</small></span>
+        <span class="switch"><input type="checkbox" id="onlyShow"><span class="slider"></span></span>
+      </label>
+      <label class="row">
+        <span class="row-text"><strong>Dry-run mode</strong><small>Outline matches with "Why hidden?" badge instead of hiding</small></span>
+        <span class="switch"><input type="checkbox" id="dryRun"><span class="slider"></span></span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Your Lists <small class="muted-inline">(auto-saved, literal keywords)</small></h2>
+
+      <div class="list-block" data-list="focusKeywords">
+        <div class="field-label">Focus keywords <small>(used when Focus mode is ON)</small></div>
+        <div class="quick-row" id="quickRow"></div>
+        <div class="chip-input-row">
+          <input type="text" id="input-focusKeywords" class="chip-input" maxlength="80" placeholder="Add focus topic (e.g. linux, padhai)">
+          <button type="button" class="btn ghost small-btn" data-add="focusKeywords">Add</button>
+        </div>
+        <div class="chips" id="chips-focusKeywords"></div>
+      </div>
+
+      <div class="list-block" data-list="customKeywords">
+        <div class="field-label">Blocked words <small>(always hidden)</small></div>
+        <div class="chip-input-row">
+          <input type="text" id="input-customKeywords" class="chip-input" maxlength="80" placeholder="Add blocked word or phrase">
+          <button type="button" class="btn ghost small-btn" data-add="customKeywords">Add</button>
+        </div>
+        <div class="chips" id="chips-customKeywords"></div>
+      </div>
+
+      <div class="list-block" data-list="customChannels">
+        <div class="field-label">Blocked channels</div>
+        <div class="chip-input-row">
+          <input type="text" id="input-customChannels" class="chip-input" maxlength="80" placeholder="Add channel name">
+          <button type="button" class="btn ghost small-btn" data-add="customChannels">Add</button>
+        </div>
+        <div class="chips" id="chips-customChannels"></div>
+      </div>
+
+      <div class="list-block" data-list="allowedChannels">
+        <div class="field-label">Allowed channels <small>(skip built-in rules)</small></div>
+        <div class="chip-input-row">
+          <input type="text" id="input-allowedChannels" class="chip-input" maxlength="80" placeholder="Add trusted channel">
+          <button type="button" class="btn ghost small-btn" data-add="allowedChannels">Add</button>
+        </div>
+        <div class="chips" id="chips-allowedChannels"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="hiddenDetails">
+        <summary class="summary-head">Hidden on this page (<span id="hiddenLogCount">0</span>)</summary>
+        <div class="hidden-list" id="hiddenList"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Backup &amp; Reset</h2>
+      <div class="actions">
+        <button id="exportBtn" class="btn ghost" type="button">Export JSON</button>
+        <button id="importBtn" class="btn ghost" type="button">Import JSON</button>
+        <button id="resetBtn" class="btn danger-ghost" type="button">Reset</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="hint" id="importStatus">100% local in your browser — zero telemetry, zero network calls. Regex disabled for safety.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open YouTube</a>
+      <span>Local · Open Source</span>
+    </footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

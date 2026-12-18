@@ -1,0 +1,14 @@
+{
+  "name": "productive-feed-guard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Fast, local, privacy-preserving YouTube feed filter (MV3 browser extension).",
+  "scripts": {
+    "test": "node tests/manifest-lint.test.js && node tests/static-scan.test.js && node tests/security-fuzz.test.js && node tests/matcher-and-engine.test.js && node tests/repo-scrub.test.js",
+    "scrub": "node scripts/repo-scrub.js",
+    "package": "node scripts/package-release.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,7 @@
+# Productive Feed Guard — Short Overview
+
+**Productive Feed Guard** is a lightweight, 100% local Manifest V3 browser extension for Brave, Chrome, and Firefox that keeps YouTube feeds focused.
+
+- **Problem:** Algorithmic feeds mix study/tech content with Shorts, story recaps, movies, songs, and gaming/meme clips, and naive DOM extensions flicker or leak videos when YouTube recycles card elements.
+- **Solution:** A synchronous pre-paint `MutationObserver` engine (`engine.js`) paired with a compiled Unicode-aware JS classifier (`matcher.js`) that evaluates title, channel, and description snippets in ~0.004 ms/card with zero network calls and strict least-privilege permissions (`storage` only).
+- **Controls:** Category toggles, reverse Focus Mode, Dry-run mode with "Why hidden?" explanations, one-click Show anyway / Allow channel, presets (`Study`, `Dev`, `Minimal`), chip editors, and sanitized JSON backup/restore.
