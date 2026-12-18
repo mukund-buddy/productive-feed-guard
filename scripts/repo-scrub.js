@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -74,9 +74,15 @@ function runScrub() {
   }
 
   // Also scan git history if this is a git repository.
+  // Exclude this scanner from history diffs because its own rule literals
+  // intentionally contain the patterns it searches for.
   if (fs.existsSync(path.join(ROOT, '.git'))) {
     try {
-      const logOut = execSync('git log -p --all', { cwd: ROOT, maxBuffer: 20 * 1024 * 1024, encoding: 'utf8' });
+      const logOut = execFileSync(
+        'git',
+        ['log', '-p', '--all', '--', '.', ':(exclude)scripts/repo-scrub.js'],
+        { cwd: ROOT, maxBuffer: 20 * 1024 * 1024, encoding: 'utf8' }
+      );
       scanText('git-history', logOut, findings);
     } catch (_) {
       // Repo may have zero commits yet.
