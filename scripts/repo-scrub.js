@@ -19,7 +19,8 @@ const ALLOWLIST_PATTERNS = [
   /productive-feed-guard@example\.org/g,
   /security@example\.org/g,
   /noreply@github\.com/g,
-  /\b(?:\d+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com\b/g
+  /support@github\.com/g,
+  /\b(?:\d+\+)?[A-Za-z0-9._+\[\]-]+@users\.noreply\.github\.com\b/g
 ];
 
 const RULES = [
