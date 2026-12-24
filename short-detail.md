@@ -9,4 +9,6 @@
 - **Website (`docs/`):** Static product site served by GitHub Pages from `main` → `/docs` at https://mukund-buddy.github.io/productive-feed-guard/. Files: `docs/index.html` (landing page), `docs/privacy.html` (privacy policy), `docs/styles.css`, `docs/app.js` (tabs, simulated feed demo, scroll reveals), `docs/assets/` (local OFL fonts + licenses, popup screenshot, icons), `docs/.nojekyll`. Zero remote requests — all fonts/assets are bundled locally.
 - **Run / verify:** `npm test` (unit, fuzz, engine, scrub checks), `npm run package` (release zip + SHA-256 in `dist/`, uploaded to GitHub Releases), `npm run scrub` (working tree + git history privacy scan). Preview site locally with `python3 -m http.server 8765 --bind 127.0.0.1` from `docs/`.
 
-**Created:** 2026-12-18 · **Last updated:** 2026-12-24 20:18 IST
+**Published:** 2026-12-24 — GitHub Release `v1.2.0` (zip + SHA256SUMS.txt assets, download links verified 200) and GitHub Pages live at https://mukund-buddy.github.io/productive-feed-guard/ from `main` `/docs`. Edge / Firefox AMO / Opera store listings still pending (require account login).
+
+**Created:** 2026-12-18 · **Last updated:** 2026-12-24 20:23 IST
