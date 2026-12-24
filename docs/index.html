@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productive Feed Guard — Take Back Control of Your YouTube Feed</title>
+  <meta name="description" content="A fast, local-first Manifest V3 extension that hides Shorts, story recaps, movies, songs and gaming before they paint — or keeps only the topics you choose. Zero network requests, one permission.">
+  <meta name="theme-color" content="#060a12">
+  <meta property="og:title" content="Productive Feed Guard — Your Feed. Your Rules.">
+  <meta property="og:description" content="Less noise. More signal. A YouTube feed shaped around what matters to you, filtered locally in your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Productive Feed Guard — home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span class="brand-name">Productive Feed Guard</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#performance">Performance</a>
+        <a href="#install">Installation</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-github" href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobile">
+        <a href="#features">Features</a>
+        <a href="#focus">Focus Mode</a>
+        <a href="#demo">Product demo</a>
+        <a href="#performance">Performance</a>
+        <a href="#install">Installation</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">View source on GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="aurora aurora-a"></div>
+        <div class="aurora aurora-b"></div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Local-first YouTube filter <span class="eyebrow-badge">Manifest V3</span></p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span class="line-in">Take Back</span></span>
+            <span class="line"><span class="line-in">Control of Your</span></span>
+            <span class="line"><span class="line-in">YouTube <em>Feed.</em></span></span>
+          </h1>
+          <p class="hero-lead"><strong>Less noise. More signal.</strong> A YouTube feed shaped around what matters to you — distractions hidden before they paint, or only the topics you choose. Everything runs locally in your browser.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/mukund-buddy/productive-feed-guard/releases/latest/download/productive-feed-guard-1.2.0.zip">
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12.5v.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-.5"/></svg>
+              Download v1.2.0
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              View source
+            </a>
+          </div>
+          <p class="hero-meta">Free &middot; PolyForm Noncommercial 1.0.0 &middot; Brave &amp; Chrome today</p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-rings" aria-hidden="true">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <span class="ring-beam"></span>
+          </div>
+
+          <div class="popup-wrap">
+            <div class="popup-frame">
+              <picture>
+                <source srcset="assets/popup.webp" type="image/webp">
+                <img src="assets/popup.png" width="744" height="1200" decoding="async" alt="Productive Feed Guard extension popup: 14 items hidden on this page, with category toggles for Shorts, story recaps, movies and songs, gaming and memes, plus Focus Mode and dry-run controls in a sample state.">
+              </picture>
+            </div>
+            <span class="float-tag tag-a" aria-hidden="true"><span class="dot dot-ok"></span>KEPT &middot; Linux &middot; 18:24</span>
+            <span class="float-tag tag-b" aria-hidden="true"><span class="dot dot-danger"></span>HIDDEN &middot; Shorts shelf</span>
+          </div>
+          <p class="stage-caption">Actual extension popup &middot; sample state</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FACTS ============ -->
+    <div class="wrap">
+      <div class="facts-band" role="list" aria-label="Key facts">
+        <div class="fact" role="listitem">
+          <div class="fact-value">0</div>
+          <div class="fact-label">network requests &mdash; <code>fetch</code>, XHR, WebSocket and <code>sendBeacon</code> are banned and verified absent in CI</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="fact-value">1</div>
+          <div class="fact-label">permission requested: <code>storage</code>. No accounts, no analytics, no remote fonts</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="fact-value">~42 ms</div>
+          <div class="fact-label">to classify 10,000 cards end-to-end in the shipped JS engine</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="fact-value">~0.004 ms</div>
+          <div class="fact-label">per card in the same 10,000-card benchmark &mdash; synchronous, before paint</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROBLEM / SOLUTION ============ -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="problem-grid">
+          <div class="problem-copy">
+            <div class="section-head">
+              <p class="eyebrow">01 &mdash; The problem</p>
+              <h2 id="problem-title">Your feed was built to keep you scrolling. <em>Not</em> to keep you learning.</h2>
+              <p class="section-lead">One click on a Short and the homepage fills with recaps, reaction clips, movie uploads and daily vlogs. Blocking them after they load still leaves a flash of noise &mdash; and empty holes where cards used to be.</p>
+            </div>
+            <div class="prose">
+              <p><strong>Productive Feed Guard filters at the root.</strong> Cards are classified synchronously before the browser paints them, and the whole shelf or card is hidden so the grid closes cleanly behind it.</p>
+              <p>Four distraction filters run by default. Flip to Focus Mode and the logic reverses: everything is hidden unless it matches the topics you chose &mdash; in English, Hinglish or Devanagari.</p>
+            </div>
+            <div class="mode-switch">
+              <span class="mode-label" id="mode-switch-label">Preview the difference</span>
+              <div class="segmented" role="group" aria-labelledby="mode-switch-label">
+                <button class="seg-btn is-active" type="button" data-mode-btn="raw" aria-pressed="true">Without guard</button>
+                <button class="seg-btn" type="button" data-mode-btn="guarded" aria-pressed="false">With guard</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-panel" id="compare-panel" data-mode="raw">
+            <div class="panel-bar">
+              <span class="url-pill"><span class="dot" aria-hidden="true"></span>youtube.com &middot; home feed</span>
+              <span class="panel-status" aria-live="polite">
+                <span class="status-off">Unfiltered</span>
+                <span class="status-on">Guarded</span>
+              </span>
+            </div>
+            <div class="feed-list">
+              <article class="feed-item" data-item="signal">
+                <div class="feed-item-inner">
+                  <div class="thumb t-signal" aria-hidden="true">LINUX<span class="thumb-time">18:24</span></div>
+                  <div>
+                    <h3 class="feed-title">Linux Kernel Internals &mdash; Memory Management Explained</h3>
+                    <p class="feed-meta">Systems Lab &middot; 18:24 &middot; 4 days ago</p>
+                  </div>
+                  <span class="keep-mark"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg>Kept</span>
+                </div>
+              </article>
+              <article class="feed-item" data-item="noise">
+                <div class="feed-item-inner">
+                  <div class="thumb t-short" aria-hidden="true">SHORTS<span class="thumb-time">0:41</span></div>
+                  <div>
+                    <h3 class="feed-title">Wait for it&hellip; #shorts #trending</h3>
+                    <p class="feed-meta">Short Clips &middot; 1.2M views</p>
+                  </div>
+                  <span class="feed-cat">Shorts</span>
+                </div>
+              </article>
+              <article class="feed-item" data-item="noise">
+                <div class="feed-item-inner">
+                  <div class="thumb t-story" aria-hidden="true">CH.81-90<span class="thumb-time">32:10</span></div>
+                  <div>
+                    <h3 class="feed-title">I Was Reborn as the Villain's Daughter &mdash; Chapter 81-90 Recap</h3>
+                    <p class="feed-meta">Story Recaps Daily &middot; 2 weeks ago</p>
+                  </div>
+                  <span class="feed-cat">Story recap</span>
+                </div>
+              </article>
+              <article class="feed-item" data-item="signal">
+                <div class="feed-item-inner">
+                  <div class="thumb t-science" aria-hidden="true">DESIGN<span class="thumb-time">22:10</span></div>
+                  <div>
+                    <h3 class="feed-title">System Design Interview: Rate Limiting &amp; Caching</h3>
+                    <p class="feed-meta">Backend Notes &middot; 22:10 &middot; 1 day ago</p>
+                  </div>
+                  <span class="keep-mark"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg>Kept</span>
+                </div>
+              </article>
+              <article class="feed-item" data-item="noise">
+                <div class="feed-item-inner">
+                  <div class="thumb t-film" aria-hidden="true">MOVIE<span class="thumb-time">2:14:08</span></div>
+                  <div>
+                    <h3 class="feed-title">Full Movie | Action Blockbuster (Hindi Dubbed)</h3>
+                    <p class="feed-meta">Film House &middot; 1 month ago</p>
+                  </div>
+                  <span class="feed-cat">Movies</span>
+                </div>
+              </article>
+              <article class="feed-item" data-item="noise">
+                <div class="feed-item-inner">
+                  <div class="thumb t-meme" aria-hidden="true">CLIPS<span class="thumb-time">12:40</span></div>
+                  <div>
+                    <h3 class="feed-title">Insane 1v5 Clutch &mdash; Funny Moments &amp; Reactions</h3>
+                    <p class="feed-meta">GameHighlights &middot; 3 days ago</p>
+                  </div>
+                  <span class="feed-cat">Gaming / memes</span>
+                </div>
+              </article>
+            </div>
+            <div class="compare-foot">
+              <span>
+                <span class="count-off">6 cards &middot; nothing filtered yet</span>
+                <span class="count-on">4 distractions hidden &middot; 2 signal cards kept</span>
+              </span>
+              <span>illustrative preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTELLIGENT FILTERING ============ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">02 &mdash; Intelligent filtering</p>
+          <h2 id="features-title">Hide the noise. <em>Or keep only</em> what matters.</h2>
+          <p class="section-lead">Four distraction filters are on out of the box, each checking title, channel and description snippets. Every decision can be inspected, reversed for a single card, or flipped into Focus Mode entirely.</p>
+        </div>
+
+        <div class="feature-explorer" data-reveal>
+          <div class="feature-tabs" role="tablist" aria-label="Filtering capabilities">
+            <button class="ftab is-active" type="button" role="tab" id="ftab-shorts" aria-selected="true" aria-controls="fpanel-shorts" tabindex="0">
+              <span class="ftab-num">01</span>
+              <span class="ftab-text"><strong>Shorts</strong><small>Shelves, chips &amp; redirects</small></span>
+            </button>
+            <button class="ftab" type="button" role="tab" id="ftab-stories" aria-selected="false" aria-controls="fpanel-stories" tabindex="-1">
+              <span class="ftab-num">02</span>
+              <span class="ftab-text"><strong>Story recaps</strong><small>Manhwa, webtoons &amp; novels</small></span>
+            </button>
+            <button class="ftab" type="button" role="tab" id="ftab-movies" aria-selected="false" aria-controls="fpanel-movies" tabindex="-1">
+              <span class="ftab-num">03</span>
+              <span class="ftab-text"><strong>Movies &amp; songs</strong><small>Films, lyrics &amp; bhajans</small></span>
+            </button>
+            <button class="ftab" type="button" role="tab" id="ftab-random" aria-selected="false" aria-controls="fpanel-random" tabindex="-1">
+              <span class="ftab-num">04</span>
+              <span class="ftab-text"><strong>Gaming &amp; memes</strong><small>Clips, edits &amp; daily vlogs</small></span>
+            </button>
+            <button class="ftab" type="button" role="tab" id="ftab-focus" aria-selected="false" aria-controls="fpanel-focus" tabindex="-1">
+              <span class="ftab-num">05</span>
+              <span class="ftab-text"><strong>Focus Mode</strong><small>Only show your topics</small></span>
+            </button>
+            <button class="ftab" type="button" role="tab" id="ftab-dryrun" aria-selected="false" aria-controls="fpanel-dryrun" tabindex="-1">
+              <span class="ftab-num">06</span>
+              <span class="ftab-text"><strong>Dry-run mode</strong><small>&ldquo;Why hidden?&rdquo; transparency</small></span>
+            </button>
+          </div>
+
+          <div class="feature-panels">
+            <div class="fpanel is-active" role="tabpanel" id="fpanel-shorts" aria-labelledby="ftab-shorts" tabindex="0">
+              <div class="fpanel-head">
+                <span class="mono-label">Distraction filter 01 &middot; default on</span>
+                <h3>Shorts, gone from the shelf and the URL bar.</h3>
+                <p>Shorts shelves, navigation entries and chips disappear, and opening a <code>/shorts/&hellip;</code> link redirects you back to the homepage instead of trapping you in the player.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Behavior preview</span>
+                <div class="viz-shorts">
+                  <div class="short-card" aria-hidden="true"><span class="short-badge">0:41</span>SHORTS</div>
+                  <div class="viz-flow">
+                    <div class="flow-pill">
+                      <span>Shorts shelf &middot; nav chips &middot; cards</span>
+                      <span class="flow-ok">hidden</span>
+                    </div>
+                    <div class="flow-pill">
+                      <code>/shorts/&hellip;</code>
+                      <span aria-hidden="true">&rarr;</span>
+                      <span class="flow-ok">redirects to /</span>
+                    </div>
+                    <div class="flow-pill">
+                      <span>Regular watch page</span>
+                      <span class="flow-ok">untouched</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fpanel" role="tabpanel" id="fpanel-stories" aria-labelledby="ftab-stories" tabindex="0" hidden>
+              <div class="fpanel-head">
+                <span class="mono-label">Distraction filter 02 &middot; default on</span>
+                <h3>Story recaps can&rsquo;t disguise themselves.</h3>
+                <p>Manhwa, manhua, webtoon and novel recaps are matched across title, channel and description snippets &mdash; including numbered chapter ranges and AI-narrated stories.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Illustrative match</span>
+                <div class="viz-stories">
+                  <div class="sample-card">
+                    <div class="sample-kicker">Caught in the title</div>
+                    <p class="sample-title">I Was Reborn as the Villain's Daughter &mdash; <mark>Chapter 81-90</mark> Recap</p>
+                  </div>
+                  <ul class="token-list" aria-label="Example match signals">
+                    <li>manhwa</li>
+                    <li>manhua</li>
+                    <li>webtoon</li>
+                    <li>novel</li>
+                    <li>chapter ranges</li>
+                    <li>AI story recap</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="fpanel" role="tabpanel" id="fpanel-movies" aria-labelledby="ftab-movies" tabindex="0" hidden>
+              <div class="fpanel-head">
+                <span class="mono-label">Distraction filter 03 &middot; default on</span>
+                <h3>Long-form entertainment stays out of the feed.</h3>
+                <p>Full movies, trailers, music videos, lyric uploads and devotional or music-label uploads are filtered, while technical and educational titles stay protected from description-only false positives.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Illustrative matches</span>
+                <ul class="filter-rows">
+                  <li>
+                    <div class="thumb t-film" aria-hidden="true">MOVIE<span class="thumb-time">2:14:08</span></div>
+                    <div class="row-text">Full Movie | Action Blockbuster<small>Full-length film upload</small></div>
+                    <span class="row-stamp">Filtered</span>
+                  </li>
+                  <li>
+                    <div class="thumb t-music" aria-hidden="true">SONG<span class="thumb-time">4:12</span></div>
+                    <div class="row-text">Top Hits &mdash; Official Music Video<small>Music video / lyrics upload</small></div>
+                    <span class="row-stamp">Filtered</span>
+                  </li>
+                  <li>
+                    <div class="thumb t-music" aria-hidden="true">BHAJAN<span class="thumb-time">45:00</span></div>
+                    <div class="row-text">Morning Bhajan Collection<small>Devotional / music label</small></div>
+                    <span class="row-stamp">Filtered</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fpanel" role="tabpanel" id="fpanel-random" aria-labelledby="ftab-random" tabindex="0" hidden>
+              <div class="fpanel-head">
+                <span class="mono-label">Distraction filter 04 &middot; default on</span>
+                <h3>Random recommendation bait, cleared out.</h3>
+                <p>Gameplay, memes, reaction and prank clips, edits and daily vlogs are matched so the sidebar stops drifting toward whatever is loudest.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Matched categories</span>
+                <div class="viz-random">
+                  <ul class="tag-cloud" aria-label="Filtered content types">
+                    <li class="is-blocked">gameplay</li>
+                    <li class="is-blocked">memes</li>
+                    <li class="is-blocked">reactions</li>
+                    <li class="is-blocked">pranks</li>
+                    <li class="is-blocked">parody clips</li>
+                    <li class="is-blocked">edits</li>
+                    <li class="is-blocked">daily vlogs</li>
+                  </ul>
+                  <div class="sample-strip">
+                    <div class="thumb t-meme" aria-hidden="true">CLIPS<span class="thumb-time">12:40</span></div>
+                    <div class="strip-text">Insane 1v5 Clutch &mdash; Funny Moments<small>GameHighlights &middot; matched gaming / memes</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fpanel" role="tabpanel" id="fpanel-focus" aria-labelledby="ftab-focus" tabindex="0" hidden>
+              <div class="fpanel-head">
+                <span class="mono-label">Reverse mode &middot; Only show</span>
+                <h3>Start from zero. Add back only what you chose.</h3>
+                <p>Focus Mode hides everything unless a card matches your focus topics. It understands English, Hinglish and Devanagari keywords, with Unicode-aware word boundaries for short tokens.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Mode preview</span>
+                <div class="viz-focus">
+                  <div class="focus-power">
+                    <span class="switch-demo is-on" aria-hidden="true"></span>
+                    <div>
+                      <strong>Only show my focus topics</strong>
+                      <small>Everything else is hidden until it matches.</small>
+                    </div>
+                  </div>
+                  <div class="chip-row">
+                    <span class="fchip fchip-hi fchip-on">linux</span>
+                    <span class="fchip fchip-hi fchip-on">coding</span>
+                    <span class="fchip fchip-hi fchip-on">study</span>
+                    <span class="fchip fchip-hi fchip-on">padhai</span>
+                    <span class="fchip fchip-hi fchip-on">पढ़ाई</span>
+                    <span class="fchip">design</span>
+                    <span class="fchip">job</span>
+                    <span class="fchip">ai alerts</span>
+                  </div>
+                  <p class="viz-note">Short tokens like &ldquo;ai&rdquo; or &ldquo;job&rdquo; only match on word boundaries, so they don&rsquo;t fire inside unrelated words.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fpanel" role="tabpanel" id="fpanel-dryrun" aria-labelledby="ftab-dryrun" tabindex="0" hidden>
+              <div class="fpanel-head">
+                <span class="mono-label">Transparency &middot; Dry-run</span>
+                <h3>Never wonder why a video vanished.</h3>
+                <p>Dry-run outlines matched cards instead of hiding them and shows a &ldquo;Why hidden?&rdquo; note. Keep the video with Show anyway, or Allow channel in one click &mdash; inline or from the popup&rsquo;s Hidden on this page inspector.</p>
+              </div>
+              <div class="fpanel-viz">
+                <span class="viz-tag">Dry-run preview</span>
+                <div class="viz-dry">
+                  <div class="flagged-card">
+                    <div class="thumb t-story" aria-hidden="true">RECAP<span class="thumb-time">32:10</span></div>
+                    <div class="flagged-copy">
+                      <strong>Chapter 81-90 Recap</strong>
+                      <small>Story Recaps Daily</small>
+                    </div>
+                    <span class="why-badge">Why hidden? matched &ldquo;Chapter 81-90&rdquo;</span>
+                  </div>
+                  <div class="ghost-actions">
+                    <span class="ghost-chip">Show anyway</span>
+                    <span class="ghost-chip">Allow channel</span>
+                    <span class="viz-note">One click, reversible from the popup.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="after-note" data-reveal>Also included: <strong>Study, Dev and Minimal</strong> presets &middot; quick-add chips (<code>linux</code>, <code>tech</code>, <code>job</code>, <code>ai alerts</code>, <code>study</code>, <code>padhai</code>, <code>coding</code>) &middot; editable blocked words, blocked channels and allowed channels &middot; sanitized JSON export and import.</p>
+      </div>
+    </section>
+
+    <!-- ============ FOCUS MODE ============ -->
+    <section class="section section-focus" id="focus" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="focus-grid">
+          <div class="focus-copy" data-reveal>
+            <div class="section-head">
+              <p class="eyebrow">03 &mdash; Focus Mode</p>
+              <h2 id="focus-title">One switch. <em>Only</em> what you came for.</h2>
+              <p class="section-lead">Most blockers subtract. Focus Mode inverts the rule: hide everything, then keep only the study, dev or career topics you list &mdash; in English, Hinglish or Devanagari.</p>
+            </div>
+            <div class="prose">
+              <p>Add topics as plain keywords &mdash; <strong>study</strong>, <strong>padhai</strong>, <strong>पढ़ाई</strong> &mdash; and every card is checked against them in the same pre-paint pass. Short tokens such as <code>ai</code> and <code>job</code> use Unicode-aware word boundaries, so they match as whole words instead of firing in the middle of unrelated text.</p>
+              <p>Focus Mode is a different mental model from the blocklists: useful when your goal is a single topic, not just a quieter homepage.</p>
+            </div>
+            <p class="focus-callout">Start from a preset, then edit the chips. Anything you add stays in <code>chrome.storage.local</code> on your device.</p>
+          </div>
+
+          <div class="focus-panel">
+            <div class="focus-preset" data-reveal>
+              <div class="preset-head">
+                <span class="preset-kicker">Preset &middot; Only show on</span>
+                <h3>Study</h3>
+                <span class="preset-lang">English &middot; Hinglish &middot; Devanagari</span>
+              </div>
+              <div class="chip-row">
+                <span class="fchip fchip-hi">study</span>
+                <span class="fchip fchip-hi">lecture</span>
+                <span class="fchip fchip-hi">course</span>
+                <span class="fchip fchip-hi">tutorial</span>
+                <span class="fchip fchip-hi">exam</span>
+                <span class="fchip fchip-hi">padhai</span>
+                <span class="fchip fchip-hi">pariksha</span>
+                <span class="fchip fchip-hi">ganit</span>
+                <span class="fchip fchip-hi">vigyan</span>
+                <span class="fchip">पढ़ाई</span>
+                <span class="fchip">परीक्षा</span>
+                <span class="fchip">गणित</span>
+                <span class="fchip">विज्ञान</span>
+              </div>
+              <p class="preset-note">The built-in Study preset turns on <code>onlyShow</code> and seeds focus keywords across Romanized Hindi and Devanagari.</p>
+            </div>
+
+            <div class="focus-preset" data-reveal>
+              <div class="preset-head">
+                <span class="preset-kicker">Preset &middot; filters stay on</span>
+                <h3>Dev</h3>
+                <span class="preset-lang">English</span>
+              </div>
+              <div class="chip-row">
+                <span class="fchip fchip-hi">linux</span>
+                <span class="fchip fchip-hi">programming</span>
+                <span class="fchip fchip-hi">coding</span>
+                <span class="fchip fchip-hi">devops</span>
+                <span class="fchip fchip-hi">docker</span>
+                <span class="fchip fchip-hi">git</span>
+                <span class="fchip fchip-hi">rust</span>
+                <span class="fchip fchip-hi">python</span>
+                <span class="fchip fchip-hi">javascript</span>
+                <span class="fchip fchip-hi">ai alerts</span>
+              </div>
+              <p class="preset-note">Dev keeps Only show off out of the box: distraction filters block noise while these chips are ready when you switch Focus Mode on.</p>
+            </div>
+
+            <div class="focus-preset focus-preset-alt" data-reveal>
+              <div class="preset-head">
+                <span class="preset-kicker">Your list</span>
+                <h3>Anything you type</h3>
+                <span class="preset-lang">No regex required</span>
+              </div>
+              <div class="chip-row">
+                <span class="fchip fchip-ghost">system design</span>
+                <span class="fchip fchip-ghost">कैरियर</span>
+                <span class="fchip fchip-ghost">docker compose</span>
+                <span class="fchip fchip-ghost">+ your topic</span>
+              </div>
+              <p class="preset-note">User-supplied regex is intentionally disabled: literal keywords with normalized input keep matching bounded and fast on every scroll.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE DEMO ============ -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">04 &mdash; Product experience <span class="eyebrow-badge">Simulated</span></p>
+          <h2 id="demo-title">Flip the switches. <em>Watch</em> the feed change.</h2>
+          <p class="section-lead">A simulated YouTube feed that mirrors how the extension behaves: toggle filters, turn on Focus Mode, or enable Dry-run to see the reason behind every match. Nothing here loads from YouTube.</p>
+        </div>
+
+        <div class="demo-shell" data-reveal>
+          <div class="demo-controls">
+            <div class="controls-head">
+              <span class="controls-title">Guard controls</span>
+              <button class="replay-btn" type="button" id="demo-reset">
+                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5.5H5.5"/></svg>
+                Reset
+              </button>
+            </div>
+
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Shorts</strong><small>Hide shelves, chips &amp; cards</small></span>
+              <input class="switch-input" type="checkbox" id="demo-shorts" data-demo-toggle="shorts" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Story recaps</strong><small>Manhwa, webtoons &amp; novels</small></span>
+              <input class="switch-input" type="checkbox" id="demo-stories" data-demo-toggle="stories" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Movies &amp; songs</strong><small>Films, lyrics &amp; bhajans</small></span>
+              <input class="switch-input" type="checkbox" id="demo-movies" data-demo-toggle="movies" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Gaming &amp; memes</strong><small>Clips, edits &amp; daily vlogs</small></span>
+              <input class="switch-input" type="checkbox" id="demo-random" data-demo-toggle="random" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+
+            <hr class="controls-divider">
+
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Focus Mode</strong><small>Only show my focus topics</small></span>
+              <input class="switch-input" type="checkbox" id="demo-focus" data-demo-toggle="focus">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-text"><strong>Dry-run</strong><small>Outline matches &amp; explain why</small></span>
+              <input class="switch-input" type="checkbox" id="demo-dryrun" data-demo-toggle="dryrun">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+
+            <div class="focus-topics" id="demo-focus-topics" hidden>
+              <span class="focus-topics-label">Focus topics in this demo</span>
+              <div class="chips-sm">
+                <span class="fchip fchip-hi fchip-on">linux</span>
+                <span class="fchip fchip-hi fchip-on">coding</span>
+                <span class="fchip fchip-hi fchip-on">design</span>
+                <span class="fchip fchip-hi fchip-on">study</span>
+                <span class="fchip fchip-hi fchip-on">padhai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-window-bar">
+              <span class="url-pill"><span class="dot" aria-hidden="true"></span>youtube.com &middot; simulated feed</span>
+              <span class="demo-live" id="demo-live" aria-live="polite">3 of 9 cards shown &middot; 6 hidden</span>
+            </div>
+
+            <div class="demo-feed" id="demo-feed">
+              <article class="demo-card" data-cat="signal" data-focus="linux coding systems" data-why="Focus Mode: no focus topic matched">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-signal" aria-hidden="true">LINUX<span class="thumb-time">18:24</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Linux Kernel Internals &mdash; Memory Management Explained</h3>
+                      <p class="feed-meta">Systems Lab &middot; 18:24 &middot; 4 days ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>Focus Mode: no focus topic matched</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="shorts" data-focus="" data-why="Shorts shelf or card" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-short" aria-hidden="true">SHORTS<span class="thumb-time">0:41</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Wait for it&hellip; #shorts #trending</h3>
+                      <p class="feed-meta">Short Clips &middot; 1.2M views</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>Shorts shelf or card</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="stories" data-focus="" data-why="matched &quot;Chapter 81-90&quot;" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-story" aria-hidden="true">CH.81-90<span class="thumb-time">32:10</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">I Was Reborn as the Villain's Daughter &mdash; Chapter 81-90 Recap</h3>
+                      <p class="feed-meta">Story Recaps Daily &middot; 2 weeks ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>matched &ldquo;Chapter 81-90&rdquo;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card" data-cat="signal" data-focus="design coding career" data-why="Focus Mode: no focus topic matched">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-science" aria-hidden="true">DESIGN<span class="thumb-time">22:10</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">System Design Interview: Rate Limiting &amp; Caching</h3>
+                      <p class="feed-meta">Backend Notes &middot; 22:10 &middot; 1 day ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>Focus Mode: no focus topic matched</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="movies" data-focus="" data-why="movies &amp; songs filter" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-film" aria-hidden="true">MOVIE<span class="thumb-time">2:14:08</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Full Movie | Action Blockbuster (Hindi Dubbed)</h3>
+                      <p class="feed-meta">Film House &middot; 1 month ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>movies &amp; songs filter</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="random" data-focus="" data-why="gaming &amp; memes filter" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-meme" aria-hidden="true">CLIPS<span class="thumb-time">12:40</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Insane 1v5 Clutch &mdash; Funny Moments &amp; Reactions</h3>
+                      <p class="feed-meta">GameHighlights &middot; 3 days ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>gaming &amp; memes filter</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card" data-cat="signal" data-focus="tech ai alerts" data-why="Focus Mode: no focus topic matched">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-science" aria-hidden="true">NEWS<span class="thumb-time">09:12</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Weekly Tech News Roundup: Chips, Linux &amp; AI</h3>
+                      <p class="feed-meta">Signal Desk &middot; 5 hours ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>Focus Mode: no focus topic matched</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="random" data-focus="vlog" data-why="gaming &amp; memes / daily vlog filter" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-meme" aria-hidden="true">VLOG<span class="thumb-time">15:02</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Daily Vlog: Morning Routine &amp; Gadget Haul</h3>
+                      <p class="feed-meta">Life Daily &middot; 1 day ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>gaming &amp; memes / daily vlog filter</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo-card is-hidden" data-cat="movies" data-focus="" data-why="movies &amp; songs filter" aria-hidden="true">
+                <div class="demo-card-inner">
+                  <div class="demo-card-face">
+                    <div class="thumb t-music" aria-hidden="true">BHAJAN<span class="thumb-time">45:00</span></div>
+                    <div class="demo-card-body">
+                      <h3 class="feed-title">Morning Bhajan Collection &mdash; Devotional Songs</h3>
+                      <p class="feed-meta">Sangeet Music Label &middot; 1 month ago</p>
+                    </div>
+                    <span class="why-badge">Why hidden? <span data-why-text>movies &amp; songs filter</span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="demo-foot">
+              <span>Simulated feed &middot; runs entirely in this page &middot; no YouTube requests</span>
+              <span class="demo-hidden" id="demo-hidden"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFORMANCE ============ -->
+    <section class="section" id="performance" aria-labelledby="performance-title">
+      <div class="wrap">
+        <div class="perf-grid">
+          <div class="perf-copy" data-reveal>
+            <div class="section-head">
+              <p class="eyebrow">05 &mdash; Performance engineering</p>
+              <h2 id="performance-title">Classified <em>before</em> the browser paints.</h2>
+              <p class="section-lead">Most feed filters wait for YouTube to render, then delete cards &mdash; which is why Shorts flash before they vanish. Productive Feed Guard classifies each card synchronously inside its <code>MutationObserver</code> callback instead.</p>
+            </div>
+            <div class="prose">
+              <p>Verdicts are tracked by content signature (<code>id | title | channel | description</code>) rather than DOM node, so when YouTube recycles card elements during infinite scroll, stale verdicts never leak onto the next video. The outermost container is hidden, so the grid closes with no empty gaps.</p>
+              <p>The matcher ships as plain JavaScript. No WebAssembly startup race, no extra CSP exceptions, no <code>wasm-unsafe-eval</code>.</p>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-item">
+                <dt>Pre-paint</dt>
+                <dd>Cards are classified inside <code>MutationObserver</code> callbacks before the browser paints them.</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Signature-tracked</dt>
+                <dd>Verdicts are keyed by content signature, so DOM recycling never carries stale results.</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Outermost container</dt>
+                <dd>The whole card or shelf is hidden, leaving no blank holes in the grid.</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Bounded matching</dt>
+                <dd>Normalized input, literal keywords and Unicode-aware word boundaries &mdash; no user-supplied regex.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bench" id="bench" data-reveal>
+            <div class="bench-top">
+              <span class="bench-title">Benchmark &middot; 10,000 synthetic cards</span>
+              <span class="bench-badge">lower is better</span>
+            </div>
+
+            <div class="bench-row is-fast">
+              <div class="bench-label">
+                <span class="bench-name">Compiled JS matcher <small>shipped</small></span>
+                <span class="bench-time">~42 ms</span>
+              </div>
+              <div class="bench-track" role="img" aria-label="Compiled JS matcher: about 42 milliseconds for 10,000 cards">
+                <span class="bench-bar bench-bar-fast"></span>
+              </div>
+              <p class="bench-sub">~0.004 ms per card &middot; synchronous at document_start</p>
+            </div>
+
+            <div class="bench-row">
+              <div class="bench-label">
+                <span class="bench-name">Previous Rust/WASM core <small>retired</small></span>
+                <span class="bench-time">~518 ms</span>
+              </div>
+              <div class="bench-track" role="img" aria-label="Previous Rust/WASM core: about 518 milliseconds for 10,000 cards">
+                <span class="bench-bar bench-bar-slow"></span>
+              </div>
+              <p class="bench-sub">~0.052 ms per card &middot; encoder + WASM boundary overhead</p>
+            </div>
+
+            <div class="bench-axis" aria-hidden="true">
+              <span>0 ms</span>
+              <span>500+ ms</span>
+            </div>
+            <p class="bench-foot">End-to-end benchmark including normalization and field extraction, on the project&rsquo;s low-end target hardware. Bars are drawn to scale.</p>
+          </div>
+        </div>
+
+        <div class="pipeline" data-reveal>
+          <div class="pipe-step">
+            <span class="pipe-num">01 &middot; MUTATE</span>
+            <h3>Cards arrive</h3>
+            <p>A <code>MutationObserver</code> callback classifies every new card, shelf and chip synchronously before the browser paints it.</p>
+            <span class="pipe-pill">before paint</span>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">02 &middot; NORMALIZE</span>
+            <h3>Text is cleaned</h3>
+            <p>NFKC normalization strips control, zero-width and bidi characters, then title, channel and description snippets are extracted.</p>
+            <span class="pipe-pill">bounded input</span>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">03 &middot; MATCH</span>
+            <h3>Plain JS matcher</h3>
+            <p>Literal keywords with Unicode-aware word boundaries for short tokens &mdash; four distraction filters, or Focus Mode&rsquo;s allow-list.</p>
+            <span class="pipe-pill">no WASM</span>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">04 &middot; SIGN</span>
+            <h3>Verdict is cached</h3>
+            <p>Each result is stored under a content signature &mdash; id, title, channel and description &mdash; so recycled DOM nodes never inherit stale verdicts.</p>
+            <span class="pipe-pill">recycle-safe</span>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">05 &middot; HIDE</span>
+            <h3>Outermost container</h3>
+            <p>The whole card or shelf is hidden, so the grid closes cleanly with no blank holes as you keep scrolling.</p>
+            <span class="pipe-pill">no empty gaps</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALLATION ============ -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">06 &mdash; Installation</p>
+          <h2 id="install-title">Load it in <em>under a minute.</em></h2>
+          <p class="section-lead">No store account needed. Brave and Chrome load the extension unpacked straight from the release zip; Firefox, Edge and Opera listings are on the way.</p>
+        </div>
+
+        <ol class="install-steps">
+          <li class="install-step" data-reveal>
+            <span class="step-num">STEP 01</span>
+            <h3>Download &amp; verify</h3>
+            <p>Grab the release zip below and compare its SHA-256 checksum with <code>SHA256SUMS.txt</code> from the same release.</p>
+          </li>
+          <li class="install-step" data-reveal>
+            <span class="step-num">STEP 02</span>
+            <h3>Load unpacked</h3>
+            <p>Extract the zip, open <code>brave://extensions</code> or <code>chrome://extensions</code>, enable Developer mode, click Load unpacked and pick the extracted folder (the one containing <code>manifest.json</code>).</p>
+          </li>
+          <li class="install-step" data-reveal>
+            <span class="step-num">STEP 03</span>
+            <h3>Open YouTube</h3>
+            <p>Pin Productive Feed Guard from the toolbar, pick a preset or turn on Focus Mode, and the feed cleans itself as you scroll.</p>
+          </li>
+        </ol>
+
+        <div class="install-callout" data-reveal>
+          <strong>Firefox, Microsoft Edge and Opera are not published yet.</strong> The zip is the same Chromium Manifest V3 build for Brave and Chrome. Firefox requires live verification before it can be submitted to addons.mozilla.org, so no store install exists for it today.
+        </div>
+
+        <div class="install-grid">
+          <div class="download-card" data-reveal>
+            <div class="dl-top">
+              <span class="mono-label">Latest release</span>
+              <span class="version-pill">v1.2.0</span>
+            </div>
+            <div class="file-row">
+              <span class="file-name">productive-feed-guard-1.2.0.zip</span>
+              <span class="file-size">107 KB &middot; Manifest V3</span>
+            </div>
+            <a class="btn btn-primary btn-block" href="https://github.com/mukund-buddy/productive-feed-guard/releases/latest/download/productive-feed-guard-1.2.0.zip">
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12.5v.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-.5"/></svg>
+              Download .zip
+            </a>
+            <div class="dl-links">
+              <a href="https://github.com/mukund-buddy/productive-feed-guard/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+              <a href="https://github.com/mukund-buddy/productive-feed-guard/releases" target="_blank" rel="noopener noreferrer">All releases &amp; notes &#8599;</a>
+              <a href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">Source repository &#8599;</a>
+            </div>
+            <div class="compat">
+              <span class="mono-label">Compatibility</span>
+              <ul class="compat-list">
+                <li><span class="compat-name">Brave</span><span class="compat-status ok">Supported &middot; load unpacked</span></li>
+                <li><span class="compat-name">Chrome 114+</span><span class="compat-status ok">Supported &middot; load unpacked</span></li>
+                <li><span class="compat-name">Firefox 140+</span><span class="compat-status soon">Listing pending live verification</span></li>
+                <li><span class="compat-name">Microsoft Edge</span><span class="compat-status soon">Listing not published yet</span></li>
+                <li><span class="compat-name">Opera</span><span class="compat-status soon">Listing not published yet</span></li>
+              </ul>
+              <p class="compat-os">Chromium builds run on Linux, Windows and macOS. The zip contains the ready-to-load extension &mdash; no build step.</p>
+            </div>
+          </div>
+
+          <div class="verify-card" data-reveal>
+            <div class="dl-top">
+              <span class="mono-label">Verify after download</span>
+              <span class="tag">SHA-256</span>
+            </div>
+            <pre class="code-block"><code><span class="c-prompt"># Linux / macOS</span>
+sha256sum -c SHA256SUMS.txt
+<span class="c-ok"># productive-feed-guard-1.2.0.zip: OK</span>
+
+<span class="c-prompt"># Windows PowerShell</span>
+Get-FileHash .\productive-feed-guard-1.2.0.zip -Algorithm SHA256</code></pre>
+            <p class="verify-note">Keep the zip and <code>SHA256SUMS.txt</code> in the same folder before running the check. On Windows, compare the printed hash against the line in <code>SHA256SUMS.txt</code>.</p>
+            <p class="verify-foot">
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 13 3.6v4.2c0 3.2-2.1 5.5-5 6.4-2.9-.9-5-3.2-5-6.4V3.6L8 1.8Z"/><path d="m5.8 8 1.5 1.5 2.9-3"/></svg>
+              <span>Releases are built deterministically by <code>npm run package</code> and checked in CI. The repository is released under the PolyForm Noncommercial 1.0.0 license.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY & SECURITY ============ -->
+    <section class="section section-privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="privacy-grid">
+          <div class="privacy-copy" data-reveal>
+            <div class="section-head">
+              <p class="eyebrow">07 &mdash; Privacy &amp; security</p>
+              <h2 id="privacy-title">Nothing leaves <em>your browser.</em></h2>
+              <p class="section-lead">There is no server, no account and no analytics. Every filter decision happens in memory on your device, and your settings stay in <code>chrome.storage.local</code> until you export or reset them.</p>
+            </div>
+            <div class="prose">
+              <p>Privacy is enforced by architecture, not by policy alone: the shipped code is statically scanned in CI to keep <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code> and <code>sendBeacon</code> out of the extension entirely.</p>
+            </div>
+            <div class="privacy-actions">
+              <a class="btn btn-primary btn-sm" href="privacy.html">Read privacy policy</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security &#8599;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Threat model &#8599;</a>
+            </div>
+            <p class="ci-strip">
+              <strong>Verified in CI</strong>
+              static scan &mdash; no fetch, XHR, WebSocket, sendBeacon<br>
+              manifest lint &mdash; single permission: storage<br>
+              tests &mdash; fuzz / XSS, engine, repo scrub
+            </p>
+          </div>
+
+          <dl class="ledger" data-reveal>
+            <div class="ledger-row">
+              <dt>Network requests</dt>
+              <dd class="ledger-val">0</dd>
+              <dd class="ledger-desc"><code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code> and <code>sendBeacon</code> are banned and verified absent by the CI static scan.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Permissions</dt>
+              <dd class="ledger-val is-code">storage</dd>
+              <dd class="ledger-desc">The only declared permission. Content scripts run exclusively on <code>youtube.com</code> and <code>m.youtube.com</code> &mdash; no tabs, history, cookies or downloads access.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Accounts &amp; analytics</dt>
+              <dd class="ledger-val is-word">None</dd>
+              <dd class="ledger-desc">No sign-in, telemetry, crash reporting, remote configuration or external fonts anywhere in the extension.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Settings storage</dt>
+              <dd class="ledger-val is-code">chrome.storage.local</dd>
+              <dd class="ledger-desc">Only your extension settings are saved on-device. Export them as sanitized JSON or reset them anytime from the popup.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Firefox data notice</dt>
+              <dd class="ledger-val is-code">required: [&quot;none&quot;]</dd>
+              <dd class="ledger-desc"><code>data_collection_permissions</code> in <code>manifest.json</code> declares no data collection, matching what the code actually does.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>License</dt>
+              <dd class="ledger-val is-word">Open source</dd>
+              <dd class="ledger-desc">PolyForm Noncommercial 1.0.0 &mdash; audit every line, every test and every release on GitHub.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-bg" aria-hidden="true"></div>
+      <div class="wrap cta-inner">
+        <img class="cta-icon" src="assets/icon128.png" alt="" width="60" height="60" loading="lazy" decoding="async">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 class="cta-title" id="cta-title" data-reveal>Your Feed. <em>Your Rules.</em></h2>
+        <p class="cta-lead" data-reveal>Install v1.2.0 in under a minute. No account, no telemetry, no network calls &mdash; just a quieter YouTube feed that follows your rules.</p>
+        <div class="cta-actions" data-reveal>
+          <a class="btn btn-primary" href="https://github.com/mukund-buddy/productive-feed-guard/releases/latest/download/productive-feed-guard-1.2.0.zip">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12.5v.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-.5"/></svg>
+            Download v1.2.0
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">View source on GitHub &#8599;</a>
+        </div>
+        <p class="cta-meta">v1.2.0 &middot; 107 KB &middot; Brave &amp; Chrome &middot; PolyForm Noncommercial 1.0.0</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="index.html">
+            <img src="assets/icon48.png" alt="" width="26" height="26" loading="lazy">
+            <span>Productive Feed Guard</span>
+          </a>
+          <p class="footer-tagline">A fast, local-first YouTube feed filter for Brave and Chrome. Less noise, more signal &mdash; and nothing leaves your browser.</p>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#focus">Focus Mode</a></li>
+            <li><a href="#demo">Interactive demo</a></li>
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#install">Installation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <ul>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Productive Feed Guard contributors &middot; PolyForm Noncommercial 1.0.0</span>
+        <span>Built locally, runs locally.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

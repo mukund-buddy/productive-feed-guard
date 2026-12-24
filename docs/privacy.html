@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Productive Feed Guard</title>
+  <meta name="description" content="Productive Feed Guard privacy policy: no data collection, zero network requests, settings stored locally in chrome.storage.local.">
+  <meta name="theme-color" content="#060a12">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Productive Feed Guard — home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span class="brand-name">Productive Feed Guard</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#demo">Demo</a>
+        <a href="index.html#performance">Performance</a>
+        <a href="index.html#install">Installation</a>
+        <a href="index.html#privacy">Privacy</a>
+        <a class="nav-github" href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobile">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#focus">Focus Mode</a>
+        <a href="index.html#demo">Product demo</a>
+        <a href="index.html#performance">Performance</a>
+        <a href="index.html#install">Installation</a>
+        <a href="index.html#privacy">Privacy</a>
+        <a href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">View source on GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="doc-wrap">
+      <article>
+        <a class="back-link" href="index.html">&#8592; Back to overview</a>
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy Policy</h1>
+        <p class="doc-lead">Productive Feed Guard is built to process everything locally inside your browser.</p>
+        <div class="doc-meta">
+          <span>No data collection</span>
+          <span>Zero network requests</span>
+          <span>v1.2.0</span>
+        </div>
+
+        <section class="doc-section" aria-labelledby="collect-title">
+          <h2 id="collect-title">What data we collect</h2>
+          <p><strong>None.</strong> Productive Feed Guard:</p>
+          <ul>
+            <li>Makes <strong>zero</strong> network requests (<code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, <code>sendBeacon</code> are banned and verified absent in CI).</li>
+            <li>Uses <strong>no</strong> analytics, telemetry, crash reporting, remote configuration, or external fonts.</li>
+            <li>Never reads or transmits your YouTube watch history, cookies, account identity, or browsing activity outside <code>https://www.youtube.com/*</code> and <code>https://m.youtube.com/*</code>.</li>
+            <li>Declares <code>"data_collection_permissions": { "required": ["none"] }</code> in <code>manifest.json</code> for Firefox AMO transparency.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" aria-labelledby="storage-title">
+          <h2 id="storage-title">What is stored locally (<code>chrome.storage.local</code>)</h2>
+          <p>Only your extension settings are stored locally on your device via <code>chrome.storage.local</code>:</p>
+          <div class="table-scroll">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>version</td><td>integer</td><td>Config schema version (<code>1</code>)</td></tr>
+                <tr><td>enabled</td><td>boolean</td><td>Master guard on/off toggle</td></tr>
+                <tr><td>hideShorts</td><td>boolean</td><td>Hide Shorts shelves, nav entries, and <code>/shorts</code> pages</td></tr>
+                <tr><td>stories</td><td>boolean</td><td>Hide story/manhwa/novel recap filter toggle</td></tr>
+                <tr><td>moviesSongs</td><td>boolean</td><td>Hide movies, songs, and bhajan filter toggle</td></tr>
+                <tr><td>random</td><td>boolean</td><td>Hide gaming, memes, edits, and vlog filter toggle</td></tr>
+                <tr><td>onlyShow</td><td>boolean</td><td>Reverse focus mode toggle</td></tr>
+                <tr><td>dryRun</td><td>boolean</td><td>Dry-run outline mode toggle</td></tr>
+                <tr><td>customKeywords</td><td>string[]</td><td>User-added blocked keywords (capped, normalized)</td></tr>
+                <tr><td>customChannels</td><td>string[]</td><td>User-added blocked channel names</td></tr>
+                <tr><td>allowedChannels</td><td>string[]</td><td>User-added allowed channel names</td></tr>
+                <tr><td>focusKeywords</td><td>string[]</td><td>User-added focus-mode topics</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You can export or reset this local data at any time from the popup, or delete it by uninstalling the extension.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="index.html">
+            <img src="assets/icon48.png" alt="" width="26" height="26" loading="lazy">
+            <span>Productive Feed Guard</span>
+          </a>
+          <p class="footer-tagline">A fast, local-first YouTube feed filter for Brave and Chrome. Less noise, more signal &mdash; and nothing leaves your browser.</p>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#focus">Focus Mode</a></li>
+            <li><a href="index.html#demo">Interactive demo</a></li>
+            <li><a href="index.html#install">Installation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <ul>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/mukund-buddy/productive-feed-guard/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Productive Feed Guard contributors &middot; PolyForm Noncommercial 1.0.0</span>
+        <span>Built locally, runs locally.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

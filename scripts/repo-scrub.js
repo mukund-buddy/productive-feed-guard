@@ -17,6 +17,7 @@ const IGNORE_DIRS = new Set(['.git', 'node_modules', 'dist']);
 // Generic placeholder identifiers explicitly allowed in docs/manifests.
 const ALLOWLIST_PATTERNS = [
   /productive-feed-guard@example\.org/g,
+  /productive-feed-guard@mukund-buddy\.github\.io/g,
   /security@example\.org/g,
   /noreply@github\.com/g,
   /support@github\.com/g,
